@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:;">
+    <title>Browse Ideas</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #4facfe; /* Fallback for browsers that don't support background-clip */
+        }
+
+        .back-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .post-idea-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .post-idea-btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .idea-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .idea-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .idea-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .idea-content {
+            padding: 20px;
+        }
+
+        .idea-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #4facfe;
+        }
+
+        .idea-tagline {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .idea-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .view-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Idea Detail Page Styles */
+        .idea-detail-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .idea-detail-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #4facfe;
+        }
+
+        .idea-detail-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .idea-detail-content {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .idea-detail-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .interest-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .interest-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Student Details Page Styles */
+        .student-details-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .student-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid #4facfe;
+        }
+
+        .student-name {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .student-meta {
+            opacity: 0.8;
+        }
+
+        .student-details {
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #4facfe;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .contact-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Page visibility */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .ideas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .idea-detail-container, .student-details-container {
+                padding: 20px;
+            }
+            
+            .student-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Browse Ideas -->
+    <div class="container page active" id="browseIdeasPage">
+        <div class="header">
+            <h1>Explore Innovative Ideas</h1>
+            <div>
+                <button class="back-btn" id="homeBtn">Back to Home</button>
+                <a href="post-idea.html" class="post-idea-btn">Post Your Idea</a>
+            </div>
+        </div>
+
+        <div class="ideas-grid" id="ideasGrid">
+            <!-- Idea cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Page 2: Idea Detail -->
+    <div class="container page" id="ideaDetailPage">
+        <button class="back-btn" id="backToIdeasBtn">Back to Ideas</button>
+        
+        <div class="idea-detail-container" id="ideaDetailContainer">
+            <!-- Idea details will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Page 3: Student Details -->
+    <div class="container page" id="studentDetailsPage">
+        <button class="back-btn" id="backToIdeaBtn">Back to Idea</button>
+        
+        <div class="student-details-container" id="studentDetailsContainer">
+            <!-- Student details will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const pages = {
+            browse: document.getElementById('browseIdeasPage'),
+            detail: document.getElementById('ideaDetailPage'),
+            student: document.getElementById('studentDetailsPage')
+        };
+
+        const ideaGrid = document.getElementById('ideasGrid');
+        const ideaDetailContainer = document.getElementById('ideaDetailContainer');
+        const studentDetailsContainer = document.getElementById('studentDetailsContainer');
+
+        // Navigation buttons
+        document.getElementById('homeBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('backToIdeasBtn').addEventListener('click', () => {
+            showPage('browse');
+        });
+
+        document.getElementById('backToIdeaBtn').addEventListener('click', () => {
+            showPage('detail');
+        });
+
+        // Current state
+        let currentIdea = null;
+        let currentStudent = null;
+
+        // Initialize the app
+        async function init() {
+            // Check if we're coming from the idea submission form
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('from') === 'submission') {
+                alert('Your idea has been submitted successfully!');
+                // Clean the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            
+            await renderIdeas();
+        }
+
+        // Get ideas from server
+        async function getIdeasFromServer() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    console.log('No token found, redirecting to login');
+                    window.location.href = '/login.html';
+                    return [];
+                }
+
+                const response = await fetch('/api/ideas', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch ideas');
+                }
+
+                const data = await response.json();
+                return data.ideas || [];
+            } catch (error) {
+                console.error('Error fetching ideas:', error);
+                return [];
+            }
+        }
+
+        // Render all ideas
+        async function renderIdeas() {
+            ideaGrid.innerHTML = '';
+            const ideas = await getIdeasFromServer();
+            
+            if (ideas.length === 0) {
+                ideaGrid.innerHTML = '<p>No ideas have been posted yet. Be the first to share your idea!</p>';
+                return;
+            }
+
+            ideas.forEach(idea => {
+                const card = document.createElement('div');
+                card.className = 'idea-card';
+                card.innerHTML = `
+                    <img src="${idea.demoImage || 'https://via.placeholder.com/350x200?text=No+Image'}" alt="${idea.title}" class="idea-image">
+                    <div class="idea-content">
+                        <h3 class="idea-title">${idea.title || 'Untitled Idea'}</h3>
+                        <p class="idea-tagline">${idea.description ? idea.description.substring(0, 100) + '...' : 'No description provided'}</p>
+                        <div class="idea-meta">
+                            <span>By: ${idea.authorName || 'Anonymous'}</span>
+                            <span>Budget: ${idea.budget || 'Not specified'}</span>
+                        </div>
+                        <button class="view-btn" data-id="${idea._id}">View Details</button>
+                    </div>
+                `;
+                ideaGrid.appendChild(card);
+            });
+
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const ideaId = e.target.getAttribute('data-id');
+                    showIdeaDetail(ideaId);
+                });
+            });
+        }
+
+        // Show idea details
+        async function showIdeaDetail(ideaId) {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert('Please login to view idea details');
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const response = await fetch(`/api/ideas/${ideaId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch idea details');
+                }
+
+                const data = await response.json();
+                currentIdea = data.idea;
+                
+                ideaDetailContainer.innerHTML = `
+                    <h2 class="idea-detail-title">${currentIdea.title || 'Untitled Idea'}</h2>
+                    
+                    <div class="idea-detail-meta">
+                        <span>Posted by: ${currentIdea.authorName || 'Anonymous'}</span>
+                        <span>Budget: ${currentIdea.budget || 'Not specified'}</span>
+                    </div>
+                    
+                    <img src="${currentIdea.demoImage || 'https://via.placeholder.com/800x400?text=No+Image'}" alt="Idea Image" class="idea-detail-image">
+                    
+                    <div class="idea-detail-content">
+                        <p>${currentIdea.description || 'No description provided.'}</p>
+                    </div>
+                    
+                    ${currentIdea.implementation ? `
+                    <div>
+                        <h3>Implementation Plan</h3>
+                        <p>${currentIdea.implementation.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    ` : ''}
+                    
+                    <button class="interest-btn" id="interestBtn">I'm Interested - Contact Student</button>
+                `;
+                
+                document.getElementById('interestBtn').addEventListener('click', showStudentDetails);
+                
+                showPage('detail');
+            } catch (error) {
+                console.error('Error fetching idea details:', error);
+                alert('Failed to load idea details. Please try again later.');
+            }
+        }
+
+        // Show student details
+        async function showStudentDetails() {
+            if (!currentIdea) return;
+            
+            try {
+                // Get the token from localStorage
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert('Please login to view student details');
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                // Get the student identifier (email or ID)
+                const studentIdentifier = currentIdea.studentEmail || currentIdea.studentId;
+                if (!studentIdentifier) {
+                    alert('Student contact information not available');
+                    return;
+                }
+
+                // Fetch student details from the API
+                const response = await fetch(`/api/contact/student/${studentIdentifier}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch student details');
+                }
+
+                const data = await response.json();
+                currentStudent = data.student;
+
+                studentDetailsContainer.innerHTML = `
+                    <div class="student-header">
+                        <img src="${currentStudent.avatar || 'https://via.placeholder.com/100?text=User'}" alt="Student Avatar" class="student-avatar">
+                        <div>
+                            <h2 class="student-name">${currentStudent.name}</h2>
+                            <div class="student-meta">
+                                <p>${currentStudent.branch || 'Not specified'}, ${currentStudent.year || 'Not specified'}</p>
+                                <p>ID: ${currentStudent.idno || 'Not provided'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="student-details">
+                        ${currentStudent.email ? `
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span>${currentStudent.email}</span>
+                        </div>
+                        ` : ''}
+                        
+                        ${currentStudent.phone ? `
+                        <div class="detail-item">
+                            <span class="detail-label">Phone</span>
+                            <span>${currentStudent.phone}</span>
+                        </div>
+                        ` : ''}
+                        
+                        ${currentStudent.branch ? `
+                        <div class="detail-item">
+                            <span class="detail-label">Department</span>
+                            <span>${currentStudent.branch}</span>
+                        </div>
+                        ` : ''}
+                        
+                        ${currentStudent.college ? `
+                        <div class="detail-item">
+                            <span class="detail-label">College</span>
+                            <span>${currentStudent.college}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    ${currentStudent.email ? `
+                    <a href="mailto:${currentStudent.email}" class="contact-btn">Contact Student</a>
+                    ` : ''}
+                `;
+                
+                showPage('student');
+            } catch (error) {
+                console.error('Error fetching student details:', error);
+                alert('Failed to load student details. Please try again later.');
+            }
+        }
+
+        // Show a specific page
+        function showPage(pageName) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            if (pages[pageName]) {
+                pages[pageName].classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Initialize the app when the page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

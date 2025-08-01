@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; font-src 'self' data: https:;">
+    <title>Post Your Idea</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #4facfe;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .required:after {
+            content: " *";
+            color: #ff4757;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: #4facfe;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-btn {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-btn:hover {
+            border-color: #4facfe;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Share Your Innovative Idea</h1>
+            <p>"The way to get started is to quit talking and begin doing." - Walt Disney</p>
+        </div>
+
+        <div class="quote">
+            "Great ideas often receive violent opposition from mediocre minds."<br>
+            - Albert Einstein
+        </div>
+
+        <div class="form-container">
+            <form id="ideaForm">
+                <div class="form-group">
+                    <label for="idea" class="required">Your Idea</label>
+                    <textarea id="idea" name="idea" placeholder="Describe your idea in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="demoImages">Demo Images (Max 10)</label>
+                    <div class="file-upload">
+                        <div class="file-upload-btn">
+                            <i class="upload-icon">📷</i>
+                            <p>Click to upload images or drag and drop</p>
+                            <p class="file-info">JPEG, PNG (Max 10 images, 5MB each)</p>
+                        </div>
+                        <input type="file" id="demoImages" name="demoImages" class="file-upload-input" multiple accept="image/*">
+                    </div>
+                    <div class="preview-container" id="imagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="demoVideo">Demo Video (Optional)</label>
+                    <div class="file-upload">
+                        <div class="file-upload-btn">
+                            <i class="upload-icon">🎥</i>
+                            <p>Click to upload video</p>
+                            <p class="file-info">MP4, MOV (Max 100MB)</p>
+                        </div>
+                        <input type="file" id="demoVideo" name="demoVideo" class="file-upload-input" accept="video/*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="videoThumbnail">Video Thumbnail (Optional)</label>
+                    <div class="file-upload">
+                        <div class="file-upload-btn">
+                            <i class="upload-icon">🖼️</i>
+                            <p>Click to upload thumbnail</p>
+                            <p class="file-info">JPEG, PNG (Max 2MB)</p>
+                        </div>
+                        <input type="file" id="videoThumbnail" name="videoThumbnail" class="file-upload-input" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="implementation">Implementation Details</label>
+                    <textarea id="implementation" name="implementation" placeholder="How do you plan to implement this idea?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget" class="required">Estimated Budget</label>
+                    <input type="text" id="budget" name="budget" placeholder="Enter estimated budget (e.g., Rs 5,000)" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Your Idea</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/javascripts/post.js"></script>
+</body>
+</html>
